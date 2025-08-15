@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -44,5 +45,25 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function shifts(): HasMany
+    {
+        return $this->hasMany(Shift::class);
+    }
+
+    public function fuelLoads(): HasMany
+    {
+        return $this->hasMany(FuelLoad::class);
+    }
+
+    public function dailyReconciliations(): HasMany
+    {
+        return $this->hasMany(DailyReconciliation::class, 'reconciled_by');
+    }
+
+    public function currentShift(): HasMany
+    {
+        return $this->shifts()->where('status', 'active')->latest();
     }
 }

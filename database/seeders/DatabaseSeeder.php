@@ -13,11 +13,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Create basic fuel station roles
+        User::factory()->create([
+            'name' => 'Day Shift Worker',
+            'email' => 'day@station.com',
+        ]);
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Night Shift Worker',
+            'email' => 'night@station.com',
+        ]);
+
+        User::factory()->create([
+            'name' => 'Station Owner',
+            'email' => 'owner@station.com',
         ]);
     }
 }
